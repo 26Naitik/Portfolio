@@ -5,8 +5,6 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-const API_KEY = "AIzaSyBmuwIf8Irvh7-ixw8uiyus6IjK8aWT71c"
-
 const context = `
 You are an AI assistant for Naitik's portfolio.
 

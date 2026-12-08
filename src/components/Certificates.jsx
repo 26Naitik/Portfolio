@@ -28,14 +28,14 @@ const certificates = [
   title: 'Vadodara Hackathon 6.0 - Certificate of Participation',
   issuer: 'Parul University (PERC)',
   date: 'September 2025',
-  link: '#'
+  link: null
   },
   {
   id: 5,
   title: 'AWS Students Community Day 2025 - Certificate of Participation',
   issuer: 'AWS Cloud Club Parul University',
   date: 'December 2025',
-  link: '#'
+  link: null
 }
 ]
 
@@ -57,40 +57,59 @@ const Certificates = () => {
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((cert, index) => (
-            <motion.a
-              key={cert.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              href={cert.link}
-              target="_blank"
-              rel="noreferrer"
-              whileHover={{ y: -8 }}
-              className="glass p-6 rounded-2xl border border-gray-800 hover:border-primary/40 transition-all duration-300 relative group overflow-hidden block"
-            >
-              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                <FiAward size={80} className="text-primary" />
-              </div>
-              <div className="relative z-10">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
-                  <FiAward size={24} />
+          {certificates.map((cert, index) => {
+            const cardContent = (
+              <>
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                  <FiAward size={80} className="text-primary" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2 leading-tight">{cert.title}</h3>
-                <div className="flex justify-between items-center text-sm text-gray-400 mt-4">
-                  <span className="font-medium text-gray-300">{cert.issuer}</span>
-                  <span>{cert.date}</span>
+                <div className="relative z-10">
+                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
+                    <FiAward size={24} />
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2 leading-tight">{cert.title}</h3>
+                  <div className="flex justify-between items-center text-sm text-gray-400 mt-4">
+                    <span className="font-medium text-gray-300">{cert.issuer}</span>
+                    <span>{cert.date}</span>
+                  </div>
+                  {cert.link && (
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg border border-primary/40 text-primary hover:bg-primary/15 transition-colors">
+                      View Certificate <FiArrowUpRight />
+                    </span>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  className="mt-6 inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg border border-primary/40 text-primary hover:bg-primary/15 transition-colors"
-                >
-                  View Certificate <FiArrowUpRight />
-                </button>
-              </div>
-            </motion.a>
-          ))}
+              </>
+            )
+
+            return cert.link ? (
+              <motion.a
+                key={cert.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -8 }}
+                className="glass p-6 rounded-2xl border border-gray-800 hover:border-primary/40 transition-all duration-300 relative group overflow-hidden block"
+              >
+                {cardContent}
+              </motion.a>
+            ) : (
+              <motion.div
+                key={cert.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -8 }}
+                className="glass p-6 rounded-2xl border border-gray-800 hover:border-primary/40 transition-all duration-300 relative group overflow-hidden block"
+              >
+                {cardContent}
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

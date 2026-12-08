@@ -26,16 +26,19 @@ const Navbar = () => {
   }, [])
 
   return (
-    <nav className={`fixed w-full z-40 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        <motion.div 
-  initial={{ opacity: 0, x: -20 }}
-  animate={{ opacity: 1, x: 0 }}
-  whileHover={{ scale: 1.05 }}
-  className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary via-blue-400 to-cyan-300 tracking-wider drop-shadow-[0_0_12px_rgba(59,130,246,0.6)] cursor-pointer"
->
-  NG<span className="text-blue-500">.</span>
-</motion.div>
+    <header className={`fixed w-full z-40 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
+      <nav aria-label="Primary navigation">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+          <motion.a
+            href="#home"
+            aria-label="Naitik Gupta home"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            whileHover={{ scale: 1.05 }}
+            className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary via-blue-400 to-cyan-300 tracking-wider drop-shadow-[0_0_12px_rgba(59,130,246,0.6)] cursor-pointer"
+          >
+            NG<span className="text-blue-500">.</span>
+          </motion.a>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex space-x-8 items-center">
@@ -54,6 +57,7 @@ const Navbar = () => {
           <motion.a
             href="/resume.pdf"
             target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: navLinks.length * 0.1 }}
@@ -65,8 +69,14 @@ const Navbar = () => {
 
         {/* Mobile Nav Toggle */}
         <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} className="text-gray-300 hover:text-white">
-            {isOpen ? <HiX size={28} /> : <HiMenuAlt3 size={28} />}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            className="text-gray-300 hover:text-white"
+          >
+            {isOpen ? <HiX size={28} aria-hidden="true" /> : <HiMenuAlt3 size={28} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -92,6 +102,7 @@ const Navbar = () => {
             <a
               href="/resume.pdf"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
               className="text-primary font-medium hover:text-blue-400 py-2 border-t border-gray-800 transition-colors"
             >
@@ -100,7 +111,8 @@ const Navbar = () => {
           </div>
         </motion.div>
       )}
-    </nav>
+      </nav>
+    </header>
   )
 }
 

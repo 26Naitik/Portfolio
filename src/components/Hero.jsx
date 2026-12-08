@@ -1,5 +1,6 @@
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion'
 import { useState, useEffect } from "react"
+import profileWebp from "../assets/image2.webp"
 import profileImg from "../assets/image2.png"
 
 const Hero = () => {
@@ -38,6 +39,7 @@ const Hero = () => {
   useEffect(() => {
     const currentText = texts[textIndex]
     const typingSpeed = isDeleting ? 40 : 80
+    let deleteDelayTimeout
 
     const timeout = setTimeout(() => {
       if (!isDeleting) {
@@ -45,7 +47,7 @@ const Hero = () => {
         setCharIndex(charIndex + 1)
 
         if (charIndex + 1 === currentText.length) {
-          setTimeout(() => setIsDeleting(true), 1200)
+          deleteDelayTimeout = setTimeout(() => setIsDeleting(true), 1200)
         }
       } else {
         setDisplayText(currentText.substring(0, charIndex - 1))
@@ -58,7 +60,10 @@ const Hero = () => {
       }
     }, typingSpeed)
 
-    return () => clearTimeout(timeout)
+    return () => {
+      clearTimeout(timeout)
+      clearTimeout(deleteDelayTimeout)
+    }
   }, [charIndex, isDeleting, textIndex])
 
   const handleMove = (event) => {
@@ -86,9 +91,9 @@ const Hero = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full grid lg:grid-cols-2 gap-14 items-center">
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 1, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
           className="space-y-8 text-center lg:text-left"
         >
           <p className="inline-flex items-center text-sm tracking-[0.24em] uppercase text-blue-200/90 bg-blue-500/10 px-4 py-2 rounded-full border border-blue-400/20">
@@ -126,10 +131,11 @@ const Hero = () => {
 
             {/* ✅ UPDATED RESUME BUTTON */}
             <button
+              type="button"
               onClick={handleResumeDownload}
               className="px-7 py-3.5 rounded-xl font-medium border border-blue-500/50 bg-blue-500/10 text-blue-100 hover:bg-blue-500/20 hover:-translate-y-0.5 flex items-center gap-2 transition-all duration-300"
             >
-              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="20" width="20">
+              <svg aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="20" width="20">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -140,9 +146,9 @@ const Hero = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 80 }}
+          initial={{ opacity: 1, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
           className="relative mx-auto w-full max-w-md"
         >
           <motion.div
@@ -153,20 +159,27 @@ const Hero = () => {
           >
             <div className="glass rounded-[2rem] p-6 md:p-7 border border-white/10">
               <div className="relative overflow-hidden rounded-[1.5rem]">
-                <img
-                  src={profileImg}
-                  alt="Naitik Gupta profile"
-                  className="w-full aspect-[4/5] object-cover"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet={profileWebp} type="image/webp" />
+                  <img
+                    src={profileImg}
+                    alt="Portrait of Naitik Tarkeshwar Gupta"
+                    width="1024"
+                    height="1536"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    className="w-full aspect-[4/5] object-cover"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
               </div>
 
               <div className="pt-5">
-                <h3 className="text-xl font-semibold text-white">
+                <p className="text-xl font-semibold text-white">
                   {displayText}
                   <span className="animate-pulse">|</span>
-                </h3>
+                </p>
 
                 <p className="text-sm text-gray-300 mt-1">
                   React • Node • APIs • DSA in Java

@@ -69,27 +69,51 @@ const Contact = () => {
             className="space-y-8"
           >
             {[
-              { icon: <FiMail />, title: "Email", value: "naitikgupta803@gmail.com", link: "mailto:naitikgupta803@gmail.com" },
-              { icon: <FiPhone />, title: "Phone", value: "+91 7488152993", link: "tel:+917488152993" },
-              { icon: <FiMapPin />, title: "Location", value: "Vadodara, Gujarat", link: "#" },
-            ].map((info, i) => (
-              <a href={info.link} key={i} className="flex items-center gap-6 group">
-                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                  {info.icon}
+              { icon: <FiMail aria-hidden="true" />, title: "Email", value: "naitikgupta803@gmail.com", link: "mailto:naitikgupta803@gmail.com" },
+              { icon: <FiPhone aria-hidden="true" />, title: "Phone", value: "+91 7488152993", link: "tel:+917488152993" },
+              { icon: <FiMapPin aria-hidden="true" />, title: "Location", value: "Vadodara, Gujarat", link: null },
+            ].map((info, i) => {
+              const content = (
+                <>
+                  <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    {info.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-sm text-gray-500 uppercase tracking-wider">{info.title}</h3>
+                    <p className="text-lg text-gray-200 font-medium">{info.value}</p>
+                  </div>
+                </>
+              )
+
+              return info.link ? (
+                <a href={info.link} key={i} className="flex items-center gap-6 group">
+                  {content}
+                </a>
+              ) : (
+                <div key={i} className="flex items-center gap-6 group">
+                  {content}
                 </div>
-                <div>
-                  <h4 className="text-sm text-gray-500 uppercase tracking-wider">{info.title}</h4>
-                  <p className="text-lg text-gray-200 font-medium">{info.value}</p>
-                </div>
-              </a>
-            ))}
+              )
+            })}
 
             <div className="pt-8 flex gap-6 border-t border-gray-800">
-              <a href="https://github.com/naitikgupta" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300">
-                <FiGithub size={20} />
+              <a
+                href="https://github.com/26Naitik"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Naitik Gupta on GitHub"
+                className="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300"
+              >
+                <FiGithub size={20} aria-hidden="true" />
               </a>
-              <a href="https://www.linkedin.com/in/naitik-tarkeshwar-gupta-b46763328/" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300">
-                <FiLinkedin size={20} />
+              <a
+                href="https://www.linkedin.com/in/naitik-tarkeshwar-gupta-b46763328/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Naitik Tarkeshwar Gupta on LinkedIn"
+                className="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300"
+              >
+                <FiLinkedin size={20} aria-hidden="true" />
               </a>
             </div>
           </motion.div>
@@ -103,8 +127,9 @@ const Contact = () => {
             <form onSubmit={sendEmail} className="glass p-8 rounded-2xl border border-gray-800 flex flex-col gap-6">
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Name</label>
+                <label htmlFor="contact-name" className="block text-sm text-gray-400 mb-2">Name</label>
                 <input
+                  id="contact-name"
                   name="name"
                   value={form.name}
                   onChange={handleChange}
@@ -116,8 +141,9 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Email</label>
+                <label htmlFor="contact-email" className="block text-sm text-gray-400 mb-2">Email</label>
                 <input
+                  id="contact-email"
                   name="email"
                   value={form.email}
                   onChange={handleChange}
@@ -129,8 +155,9 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Message</label>
+                <label htmlFor="contact-message" className="block text-sm text-gray-400 mb-2">Message</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={form.message}
                   onChange={handleChange}
@@ -141,11 +168,11 @@ const Contact = () => {
                 />
               </div>
 
-              <button className="w-full py-4 bg-primary hover:bg-blue-600 text-white font-medium rounded-lg transition-colors shadow-lg shadow-primary/25 mt-2">
+              <button type="submit" className="w-full py-4 bg-primary hover:bg-blue-600 text-white font-medium rounded-lg transition-colors shadow-lg shadow-primary/25 mt-2">
                 Send Message
               </button>
 
-              {status && <p className="text-center text-sm text-green-400">{status}</p>}
+              {status && <p role="status" aria-live="polite" className="text-center text-sm text-green-400">{status}</p>}
             </form>
           </motion.div>
 

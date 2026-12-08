@@ -56,7 +56,14 @@ const Skills = () => {
                   <span className="text-sm text-gray-300 font-medium">{skill.level}%</span>
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-4">{skill.name}</h3>
-                <div className="h-2.5 bg-slate-800/90 rounded-full overflow-hidden">
+                <div
+                  role="progressbar"
+                  aria-label={`${skill.name} proficiency`}
+                  aria-valuenow={skill.level}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="h-2.5 bg-slate-800/90 rounded-full overflow-hidden"
+                >
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}

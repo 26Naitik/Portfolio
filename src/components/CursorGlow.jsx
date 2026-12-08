@@ -3,14 +3,28 @@ import { useState, useEffect } from 'react'
 
 const CursorGlow = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [isFinePointer, setIsFinePointer] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
+  )
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia('(pointer: fine)')
+    const handlePointerChange = (e) => setIsFinePointer(e.matches)
+    setIsFinePointer(mediaQuery.matches)
+    mediaQuery.addEventListener('change', handlePointerChange)
+    return () => mediaQuery.removeEventListener('change', handlePointerChange)
+  }, [])
+
+  useEffect(() => {
+    if (!isFinePointer) return
     const updateMousePosition = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY })
     }
     window.addEventListener('mousemove', updateMousePosition)
     return () => window.removeEventListener('mousemove', updateMousePosition)
-  }, [])
+  }, [isFinePointer])
+
+  if (!isFinePointer) return null
 
   return (
     <motion.div

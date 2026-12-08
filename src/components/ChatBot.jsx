@@ -139,6 +139,8 @@ const ChatBot = () => {
       <AnimatePresence>
         {!open && (
           <motion.button
+            type="button"
+            aria-label="Open AI assistant chat"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
@@ -146,7 +148,7 @@ const ChatBot = () => {
             onClick={() => setOpen(true)}
             className="bg-primary text-white p-4 rounded-full shadow-[0_0_20px_rgba(59,130,246,0.5)] flex items-center gap-2 group"
           >
-            <FiMessageSquare size={24} className="group-hover:animate-pulse" />
+            <FiMessageSquare size={24} aria-hidden="true" className="group-hover:animate-pulse" />
             <span className="font-semibold pr-2 overflow-hidden whitespace-nowrap hidden md:block">Chat with AI</span>
           </motion.button>
         )}
@@ -156,6 +158,8 @@ const ChatBot = () => {
       <AnimatePresence>
         {open && (
           <motion.div
+            role="dialog"
+            aria-label="Naitik's AI assistant"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -172,15 +176,17 @@ const ChatBot = () => {
                   <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-gray-900 rounded-full"></span>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-sm">Naitik's AI</h3>
+                  <p className="font-semibold text-sm">Naitik's AI</p>
                   <p className="text-xs text-green-400">Online</p>
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Close chat"
                 onClick={() => setOpen(false)}
                 className="p-2 rounded-full hover:bg-gray-700/50 text-gray-400 hover:text-white transition-colors"
               >
-                <FiX size={20} />
+                <FiX size={20} aria-hidden="true" />
               </button>
             </div>
 
@@ -230,13 +236,13 @@ const ChatBot = () => {
 
             {/* Quick Suggestions Space */}
             <div className="px-4 overflow-x-auto custom-scrollbar pb-2 pt-1 flex gap-2 shrink-0">
-              <button onClick={() => sendMessage("skills")} className="text-xs font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:border-primary/50 hover:bg-gray-700/80 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+              <button type="button" onClick={() => sendMessage("skills")} className="text-xs font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:border-primary/50 hover:bg-gray-700/80 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
                 Tech Stack
               </button>
-              <button onClick={() => sendMessage("project")} className="text-xs font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:border-primary/50 hover:bg-gray-700/80 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+              <button type="button" onClick={() => sendMessage("project")} className="text-xs font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:border-primary/50 hover:bg-gray-700/80 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
                 Top Projects
               </button>
-              <button onClick={() => sendMessage("contact")} className="text-xs font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:border-primary/50 hover:bg-gray-700/80 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+              <button type="button" onClick={() => sendMessage("contact")} className="text-xs font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:border-primary/50 hover:bg-gray-700/80 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
                 Contact Info
               </button>
             </div>
@@ -247,6 +253,7 @@ const ChatBot = () => {
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  aria-label="Message AI assistant"
                   className="flex-1 px-4 py-3 bg-transparent text-sm text-white placeholder-gray-500 focus:outline-none"
                   placeholder="Message AI..."
                   onKeyDown={(e) => {
@@ -254,11 +261,13 @@ const ChatBot = () => {
                   }}
                 />
                 <button
+                  type="button"
+                  aria-label="Send message"
                   onClick={() => sendMessage()}
                   disabled={!input.trim() || loading}
                   className="px-4 py-3 text-primary hover:text-blue-400 disabled:text-gray-600 disabled:cursor-not-allowed transition-colors"
                 >
-                  <FiSend size={18} className={input.trim() ? "translate-x-0" : "-translate-x-1 transition-transform"} />
+                  <FiSend size={18} aria-hidden="true" className={input.trim() ? "translate-x-0" : "-translate-x-1 transition-transform"} />
                 </button>
               </div>
             </div>

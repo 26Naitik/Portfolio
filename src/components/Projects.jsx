@@ -1,30 +1,22 @@
 import { motion } from 'framer-motion'
 import { FiGithub, FiExternalLink } from 'react-icons/fi'
 
-const placeholderProjects = [
+const projects = [
   {
     id: 1,
-    title: "E-Commerce Microservices",
-    description: "A full-stack e-commerce platform featuring JWT authentication, Stripe payment gateway, and Redis caching for the product catalog which reduced load times by 40%.",
-    tech: ["React", "Node.js", "MongoDB", "Redis", "Stripe"],
-    github: "https://github.com/naitikgupta",
-    live: "#"
+    title: "RepoMedic AI",
+    description: "A client-side GitHub repository health and diagnostics dashboard that analyzes public repositories via the GitHub REST API to generate health and risk scores, architecture maps, tech stack breakdowns, and commit activity metrics.",
+    tech: ["React", "Tailwind CSS", "Framer Motion", "React Flow", "GitHub REST API", "Vite"],
+    github: "https://github.com/26Naitik/repomedic",
+    live: "https://repomedic-ai-omega.vercel.app/"
   },
   {
     id: 2,
-    title: "Real-Time Collaboration Tool",
-    description: "Developed a real-time workspace for remote teams using WebSockets. Handled concurrent connections efficiently, implementing live cursors and collaborative document editing.",
-    tech: ["React", "Socket.io", "Express", "Tailwind CSS"],
-    github: "https://github.com/naitikgupta",
-    live: "#"
-  },
-  {
-    id: 3,
-    title: "AI-Powered Dashboard",
-    description: "Built an analytics dashboard that uses OpenAI APIs to summarize data and generate insights in real-time. Deployed on Vercel with automated CI/CD pipelines.",
-    tech: ["React", "OpenAI API", "Tailwind CSS", "Vercel"],
-    github: "https://github.com/naitikgupta",
-    live: "#"
+    title: "NXTVault",
+    description: "A full-stack digital banking simulation project built with Java, Spring Boot, Spring Security, Hibernate, React, and MySQL, featuring REST APIs, relational data modeling, and JWT authentication.",
+    tech: ["Java", "Spring Boot", "Spring Security", "React", "Tailwind CSS", "MySQL", "JWT"],
+    github: "https://github.com/26Naitik/NXTVault",
+    live: "https://nxt-vault-gilt.vercel.app"
   }
 ]
 
@@ -48,8 +40,8 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {placeholderProjects.map((project, index) => (
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {projects.map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
@@ -65,10 +57,22 @@ const Projects = () => {
                     <FiGithub size={24} />
                   </div>
                   <div className="flex gap-4">
-                    <a href={project.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-primary transition-colors">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} GitHub repository`}
+                      className="text-gray-400 hover:text-primary transition-colors"
+                    >
                       <FiGithub size={20} />
                     </a>
-                    <a href={project.live} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-primary transition-colors">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} live demo`}
+                      className="text-gray-400 hover:text-primary transition-colors"
+                    >
                       <FiExternalLink size={20} />
                     </a>
                   </div>

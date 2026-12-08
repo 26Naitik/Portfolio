@@ -23,7 +23,7 @@ const LinkedInSection = () => {
         <motion.a
           href={linkedinUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
